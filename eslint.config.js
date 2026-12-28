@@ -26,7 +26,8 @@ export default [
         FileReader: 'readonly',
         FormData: 'readonly',
         BroadcastChannel: 'readonly',
-        structuredClone: 'readonly'
+        structuredClone: 'readonly',
+        process: 'readonly'
       }
     },
     rules: {
