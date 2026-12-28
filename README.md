@@ -5,7 +5,8 @@ Offline-first accounting app for bakery MVP.
 ## Status
 
 - Phase 0: Documentation — DONE
-- Phase 1: Project skeleton & tooling — IN PROGRESS
+- Phase 1: Project skeleton & tooling — DONE
+- Phase 2: Core base contracts — DONE
 
 ## Architecture
 

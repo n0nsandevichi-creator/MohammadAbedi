@@ -10,7 +10,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      include: ['core/**/*.js', 'modules/**/*.js'],
+      include: ['src/core/**/*.js', 'src/modules/**/*.js'],
       exclude: ['**/*.test.js', '**/*-ui.js']
     }
   }
