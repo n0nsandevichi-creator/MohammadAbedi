@@ -7,6 +7,7 @@ Offline-first accounting app for bakery MVP.
 - Phase 0: Documentation — DONE
 - Phase 1: Project skeleton & tooling — DONE
 - Phase 2: Core base contracts — DONE
+- Phase 3: Storage — DONE
 
 ## Architecture
 
@@ -42,6 +43,14 @@ See docs/PROJECT_TREE.md.
 | npm run test:watch | Run tests in watch mode |
 | npm run lint | Run ESLint |
 | npm run lint:fix | Run ESLint with autofix |
+
+## Storage layer (Phase 3)
+
+- `src/core/storage/key_codec.js` — composite key encoding/decoding
+- `src/core/storage/schema.js` — object store definitions
+- `src/core/storage/storage.js` — Storage interface + context validation
+- `src/core/storage/adapters/memory.js` — in-memory adapter (tests)
+- `src/core/storage/adapters/indexeddb.js` — IndexedDB adapter (browser)
 
 ## License
 
