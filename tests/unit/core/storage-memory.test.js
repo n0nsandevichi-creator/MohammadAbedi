@@ -62,4 +62,8 @@ describe('MemoryStorage', () => {
   it('unknown store throws', async () => {
     await expect(storage.get('nope', 'k1')).rejects.toThrow();
   });
+
+  it('transaction validates context for each store', async () => {
+    await expect(storage.transaction(['meta'], 'readwrite', async () => {})).resolves.toBeUndefined();
+  });
 });

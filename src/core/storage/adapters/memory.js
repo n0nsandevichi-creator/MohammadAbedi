@@ -1,6 +1,6 @@
 import { Storage, StorageError, assertContextForStore } from '../storage.js';
 import { STORES } from '../schema.js';
-import { makeTenantKey } from '../key_codec.js';
+import { makeTenantKey, makeBranchKey } from '../key_codec.js';
 
 export class MemoryStorage extends Storage {
   #data = new Map();
@@ -26,6 +26,7 @@ export class MemoryStorage extends Storage {
     const def = STORES[storeName];
     const id = record[def.keyPath];
     if (id === undefined || id === null) { throw new StorageError('STORAGE_003', `Record is missing keyPath "${def.keyPath}"`, { storeName }); }
+    if (def.branchScoped) { return makeBranchKey(context.tenantId, context.branchId, String(id)); }
     if (def.tenantScoped) { return makeTenantKey(context.tenantId, String(id)); }
     return String(id);
   }
@@ -76,6 +77,7 @@ export class MemoryStorage extends Storage {
   }
 
   async transaction(storeNames, _mode, callback, context = {}) {
+    for (const name of storeNames) { assertContextForStore(name, context); }
     const snapshot = new Map();
     for (const name of storeNames) { snapshot.set(name, new Map(this.#store(name))); }
     try {
